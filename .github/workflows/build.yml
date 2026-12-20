@@ -13,6 +13,7 @@ jobs:
         with: { gradle-version: 8.7 }
       - name: Build
         run: |
+          if [ -f xversion-android-project.zip ]; then unzip -oq xversion-android-project.zip -d _proj; fi
           S=$(find . -name settings.gradle -not -path "./.git/*" | head -1)
           if [ -z "$S" ]; then echo "settings.gradle NAHI MILI. Repo files:"; find . -not -path "./.git/*" | head -60; exit 1; fi
           echo "Project folder: $(dirname "$S")"
